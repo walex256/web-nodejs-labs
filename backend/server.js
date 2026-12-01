@@ -3,6 +3,7 @@ import Fastify from "fastify";
 import fastifyStatic from "@fastify/static";
 import fastifyPostgres from "@fastify/postgres";
 import dotenv from "dotenv";
+import staticLabs from "./src/static-labs.js";
 import lab7Routes from "./src/routes/lab7/index.js";
 import lab8Routes from "./src/routes/lab8/index.js";
 import lab9Routes from "./src/routes/lab9/index.js";
@@ -25,6 +26,7 @@ fastify.register(fastifyStatic, {
   redirect: true,
 });
 fastify.register(lab7Routes, { prefix: "/api/lab7" });
+fastify.register(staticLabs);
 fastify.register(lab8Routes, { prefix: "/api/lab8" });
 fastify.register(lab9Routes, { prefix: "/api/lab9" });
 fastify.register(lab10Routes, { prefix: "/api/lab10" });

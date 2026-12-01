@@ -8,6 +8,8 @@ services:
         NODE_ENV: development   # ставим и devDependencies (nodemon)
     # Команда выполняется из /app/backend, как указано в WORKDIR
     command: npm run dev
+    environment:
+      STATIC_LABS_ROOT: /static-labs
     env_file:
       - ./backend/.env.local.example
       - path: ./backend/.env.local
@@ -21,6 +23,7 @@ services:
       # Код с хоста — изменения сразу видны в контейнере (nodemon перезапустит сервер)
       - ./backend:/app/backend
       - ./public:/app/public
+      - ../web-static-labs/html:/static-labs:ro
       # Анонимный том: node_modules берутся из образа, а не из папки на хосте
       - /app/backend/node_modules
 
