@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Интернет-магазин</title>
+  <link rel="stylesheet" href="/lab7/styles.css">
+  <link rel="stylesheet" href="/lab10/styles.css">
+</head>
+<body>
+  <main class="app">
+    <nav><a href="../">К ЛР №10</a></nav>
+    <h1>Интернет-магазин</h1>
+    <nav class="row">
+      <a id="cart-link" href="cart.html">Моя корзина</a>
+      <a href="orders.html">Все заказы</a>
+      <a href="manage.html">Добавить категорию или товар</a>
+    </nav>
+    <form id="filters" class="panel">
+      <label class="field">Категория <select name="category"></select></label>
+      <label class="field">Название товара <input name="q" maxlength="100"></label>
+      <button>Найти</button>
+      <button id="show-all" type="button">Показать все</button>
+    </form>
+    <p id="status" class="status" role="status"></p>
+    <div id="products" class="stack"></div>
+    <nav class="row" aria-label="Страницы каталога">
+      <button id="previous" type="button" disabled>Назад</button>
+      <span id="page"></span>
+      <button id="next" type="button" disabled>Вперёд</button>
+    </nav>
+  </main>
+  <script type="module" src="../catalog.js"></script>
+</body>
+</html>

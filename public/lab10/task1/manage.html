@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Добавление категории и товара</title>
+  <link rel="stylesheet" href="/lab7/styles.css">
+  <link rel="stylesheet" href="/lab10/styles.css">
+</head>
+<body>
+  <main class="app">
+    <nav><a href="../">К ЛР №10</a></nav>
+    <h1>Добавление категории и товара</h1>
+    <p><a href="./">К каталогу</a></p>
+    <form id="category-form" class="panel">
+      <h2>Новая категория</h2>
+      <label class="field">Название категории <input name="name" required maxlength="100"></label>
+      <button>Добавить категорию</button>
+      <p class="status" role="status"></p>
+    </form>
+    <form id="product-form" class="panel">
+      <h2>Новый товар</h2>
+      <label class="field">Название товара <input name="title" required maxlength="255"></label>
+      <label class="field">Описание <textarea name="description" required maxlength="3000" rows="3"></textarea></label>
+      <label class="field">Категория <select name="category_id"></select></label>
+      <label class="field">Цена, ₽ <input name="price" type="number" min="0" max="21474836.47" step=".01" required></label>
+      <label class="field">Остаток, шт. <input name="amount" type="number" min="0" max="2147483647" step="1" required></label>
+      <button>Добавить товар</button>
+      <p class="status" role="status"></p>
+    </form>
+  </main>
+  <script type="module" src="manage.js"></script>
+</body>
+</html>

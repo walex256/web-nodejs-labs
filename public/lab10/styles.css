@@ -1,0 +1,13 @@
+.app { max-width: 980px; }
+.panel + .panel, .table-scroll + .panel { margin-top: 1rem; }
+.stack { display: grid; gap: .75rem; margin-block: 1rem; }
+.stack > *, .panel h2 { overflow-wrap: anywhere; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: .75rem; }
+.field textarea { width: 100%; padding: .5rem; border: 2px solid #bdc3c7; border-radius: 6px; font: inherit; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { padding: .5rem; border-bottom: 1px solid #ccd5de; text-align: left; }
+th { background: #e5eef6; }
+#lessons button, #directory-list button { margin: .15rem; }
+#page { align-self: center; }
+[hidden] { display: none !important; }

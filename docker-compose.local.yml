@@ -36,6 +36,7 @@ services:
     volumes:
       - postgres_data_volume:/var/lib/postgresql/data
       - ./backend/sql/lab9.sql:/docker-entrypoint-initdb.d/09-lab9.sql:ro
+      - ./backend/sql/lab10.sql:/docker-entrypoint-initdb.d/10-lab10.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U devuser -d devdb"]
       interval: 2s

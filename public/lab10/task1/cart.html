@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Моя корзина</title>
+  <link rel="stylesheet" href="/lab7/styles.css">
+  <link rel="stylesheet" href="/lab10/styles.css">
+</head>
+<body>
+  <main class="app">
+    <nav><a href="../">К ЛР №10</a></nav>
+    <h1>Моя корзина</h1>
+    <p><a href="./">К каталогу</a> · <a href="orders.html">Все заказы</a></p>
+    <div id="items" class="stack"></div>
+    <div class="panel">
+      <p id="total"></p>
+      <button id="checkout" type="button" disabled>Оформить заказ</button>
+      <p id="status" class="status" role="status"></p>
+      <a id="order-link" hidden>Посмотреть заказ</a>
+    </div>
+  </main>
+  <script type="module" src="cart.js"></script>
+</body>
+</html>
