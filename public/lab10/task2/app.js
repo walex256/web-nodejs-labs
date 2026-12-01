@@ -24,7 +24,7 @@ const definitions = {
   groups: ["Группы", [name]],
   lesson_types: ["Типы занятий", [name]],
 };
-const week = ["week", "Неделя", "number", 53];
+const week = ["week", "Неделя", "weeks"];
 const day = ["day", "День", "days"];
 const references = [
   ["group", "Группа", "groups"],
@@ -57,16 +57,17 @@ function labelFor(type, record) {
 function field([name, label, type, max], value, optional) {
   const wrapper = element("label", label, "field");
   let input;
-  if (["number", "text", "time"].includes(type)) {
+  if (type === "text" || type === "time") {
     input = document.createElement("input");
     input.type = type;
-    if (type === "number") { input.min = 1; input.max = max; input.step = 1; }
     if (type === "text") input.maxLength = max;
   } else {
     input = document.createElement("select");
     input.add(new Option(optional ? "Все" : "Выберите", ""));
-    const options = type === "days" ? days.map((name, i) => [i + 1, name]) :
-      data[type].map(row => [row.id, labelFor(type, row)]);
+    let options;
+    if (type === "weeks") options = [[1, "Первая неделя"], [2, "Вторая неделя"]];
+    else if (type === "days") options = days.map((name, i) => [i + 1, name]);
+    else options = data[type].map(row => [row.id, labelFor(type, row)]);
     for (const [id, title] of options) input.add(new Option(title, id));
   }
   input.name = name;

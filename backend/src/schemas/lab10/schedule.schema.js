@@ -17,7 +17,7 @@ const lessonReferences = {
   group_id: id, room_id: id, subject_id: id, teacher_id: id, type_id: id,
 };
 export const lesson = object({
-  week: integer(1, 53),
+  week: integer(1, 2),
   day: integer(1, 7),
   starts_at: { type: "string", pattern: "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$" },
   ...lessonReferences,
@@ -30,6 +30,6 @@ export const lessonFilters = {
 
 export const scheduleQuery = object({
   ...Object.fromEntries(Object.keys(lessonFilters).map(key => [key, urlId])),
-  week: { type: "string", pattern: "^(?:[1-9]|[1-4][0-9]|5[0-3])$" },
+  week: { type: "string", enum: ["1", "2"] },
   day: { type: "string", pattern: "^[1-7]$" },
 }, []);

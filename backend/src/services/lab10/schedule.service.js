@@ -8,13 +8,13 @@ export async function listDirectory(db, table) {
 
 export async function listLessons(db, filters) {
   const values = [];
-  const conditions = [];
+  const conditions = ["l.week IN (1, 2)"];
   for (const [filter, column] of Object.entries(lessonFilters)) {
     if (!filters[filter]) continue;
     values.push(filters[filter]);
     conditions.push("l." + column + " = $" + values.length + "::bigint");
   }
-  const where = conditions.length ? "WHERE " + conditions.join(" AND ") : "";
+  const where = "WHERE " + conditions.join(" AND ");
   const { rows } = await db.query(
     "SELECT l.*, to_char(l.starts_at, 'HH24:MI') AS starts_at, " +
     "g.name AS group_name, r.name AS room_name, b.name AS building_name, " +
