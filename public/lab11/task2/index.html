@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Управление пользователями</title>
+  <link rel="stylesheet" href="/lab7/styles.css">
+  <link rel="stylesheet" href="/lab11/styles.css">
+</head>
+<body>
+  <main class="app">
+    <nav><a href="../">К ЛР №11</a></nav>
+    <h1>Управление пользователями</h1>
+    <p id="access" role="status">Проверяем доступ…</p>
+    <p><a href="../task1/">Вход и профиль</a></p>
+    <div class="grid">
+      <section class="panel">
+        <h2>Список пользователей</h2>
+        <ul id="users" class="users"></ul>
+      </section>
+      <section class="panel">
+        <h2>Карточка пользователя</h2>
+        <div id="card">Войдите, чтобы просматривать карточки.</div>
+      </section>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <form id="editor" class="panel" hidden>
+      <h2 id="editor-title">Создать пользователя</h2>
+      <label class="field">Логин <input name="login" required minlength="3" maxlength="40" autocomplete="off"></label>
+      <label class="field">Роль <select name="role"><option value="user">Пользователь</option><option value="admin">Администратор</option></select></label>
+      <label class="field" id="password-field">Пароль
+        <input name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="Пустое поле сгенерирует пароль">
+      </label>
+      <button>Сохранить</button>
+      <button type="button" id="new-user">Новая запись</button>
+    </form>
+    <section id="generated" class="panel" hidden>
+      <h2>Новый пароль</h2>
+      <p>Скопируйте пароль сейчас. После закрытия он больше не отобразится.</p>
+      <output id="generated-password"></output>
+      <button type="button" id="hide-password">Закрыть</button>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

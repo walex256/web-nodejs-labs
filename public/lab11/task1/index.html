@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход, выход и смена пароля</title>
+  <link rel="stylesheet" href="/lab7/styles.css">
+  <link rel="stylesheet" href="/lab11/styles.css">
+</head>
+<body>
+  <main class="app">
+    <nav><a href="../">К ЛР №11</a></nav>
+    <h1>Вход, выход и смена пароля</h1>
+    <p id="session" role="status"></p>
+    <div class="grid" id="guest">
+      <form id="register" class="panel">
+        <h2>Регистрация</h2>
+        <label class="field">Логин <input name="login" required minlength="3" maxlength="40" autocomplete="username"></label>
+        <label class="field">Пароль <input name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password"></label>
+        <button>Зарегистрироваться</button>
+      </form>
+      <form id="login" class="panel">
+        <h2>Вход</h2>
+        <label class="field">Логин <input name="login" required minlength="3" maxlength="40" autocomplete="username"></label>
+        <label class="field">Пароль <input name="password" type="password" required minlength="8" maxlength="72" autocomplete="current-password"></label>
+        <button>Войти</button>
+      </form>
+    </div>
+    <section class="panel actions">
+      <button type="button" id="profile">Запросить профиль</button>
+      <button type="button" id="admin">Проверить админский доступ</button>
+      <button type="button" id="logout" hidden>Выйти</button>
+      <p id="status" class="status" role="status"></p>
+    </section>
+    <form id="change-password" class="panel" hidden>
+      <h2>Смена пароля</h2>
+      <label class="field">Текущий пароль <input name="currentPassword" type="password" required minlength="8" maxlength="72" autocomplete="current-password"></label>
+      <label class="field">Новый пароль <input name="newPassword" type="password" required minlength="8" maxlength="72" autocomplete="new-password"></label>
+      <button>Сменить пароль</button>
+      <p id="password-status" class="status" role="status"></p>
+    </form>
+    <p><a href="results.html">Результаты проверок 1–5</a></p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

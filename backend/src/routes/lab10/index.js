@@ -10,6 +10,7 @@ const byId = { schema: { params: idParams } };
 
 export default async function routes(app) {
   const db = app.pg;
+  const admin = [app.requireAdmin];
   let initialized;
   app.addHook("preHandler", async () => {
     initialized ??= (async () => {
@@ -59,9 +60,9 @@ export default async function routes(app) {
   app.get("/task1/product/:id", byId, async request => shop.getProduct(db, request.params.id));
   app.get("/task1/orders", async () => shop.getOrders(db));
   app.get("/task1/orders/:id", byId, async request => shop.getOrder(db, request.params.id));
-  app.post("/task1/categories", { schema: { body: category } }, async (request, reply) =>
+  app.post("/task1/categories", { onRequest: admin, schema: { body: category } }, async (request, reply) =>
     reply.code(201).send(await shop.createCategory(db, request.body)));
-  app.post("/task1/products", { schema: { body: product } }, async (request, reply) =>
+  app.post("/task1/products", { onRequest: admin, schema: { body: product } }, async (request, reply) =>
     reply.code(201).send(await shop.createProduct(db, request.body)));
   app.post("/task1/orders", { schema: { body: order } }, async (request, reply) =>
     reply.code(201).send(await shop.buy(db, request.body.items)));
@@ -78,10 +79,10 @@ export default async function routes(app) {
 
   function registerEdits(endpoint, table, body) {
     const url = "/task2/" + endpoint;
-    app.post(url, { schema: { body } }, async (request, reply) =>
+    app.post(url, { onRequest: admin, schema: { body } }, async (request, reply) =>
       reply.code(201).send(await schedule.save(db, table, request.body)));
-    app.put(url + "/:id", { schema: { params: idParams, body } }, async request =>
+    app.put(url + "/:id", { onRequest: admin, schema: { params: idParams, body } }, async request =>
       schedule.save(db, table, request.body, request.params.id));
-    app.delete(url + "/:id", byId, async request => schedule.remove(db, table, request.params.id));
+    app.delete(url + "/:id", { ...byId, onRequest: admin }, async request => schedule.remove(db, table, request.params.id));
   }
 }

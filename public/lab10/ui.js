@@ -1,11 +1,12 @@
 import { act, element, money } from "/lab9/ui.js";
+import { sessionHeaders } from "/lab11/session.js";
 
 export { act, element, money };
 
 export async function api(endpoint, method = "GET", body) {
-  const options = { method };
+  const options = { method, headers: method === "GET" ? {} : sessionHeaders() };
   if (body !== undefined) {
-    options.headers = { "Content-Type": "application/json" };
+    options.headers["Content-Type"] = "application/json";
     options.body = JSON.stringify(body);
   }
   const response = await fetch("/api/lab10/" + endpoint, options);

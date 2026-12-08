@@ -12,13 +12,14 @@
     <nav><a href="../">К ЛР №10</a></nav>
     <h1>Добавление категории и товара</h1>
     <p><a href="./">К каталогу</a></p>
-    <form id="category-form" class="panel">
+    <p id="access" class="status" role="status">Проверяем доступ…</p>
+    <form id="category-form" class="panel" hidden>
       <h2>Новая категория</h2>
       <label class="field">Название категории <input name="name" required maxlength="100"></label>
       <button>Добавить категорию</button>
       <p class="status" role="status"></p>
     </form>
-    <form id="product-form" class="panel">
+    <form id="product-form" class="panel" hidden>
       <h2>Новый товар</h2>
       <label class="field">Название товара <input name="title" required maxlength="255"></label>
       <label class="field">Описание <textarea name="description" required maxlength="3000" rows="3"></textarea></label>

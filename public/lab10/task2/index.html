@@ -26,14 +26,15 @@
         <tbody id="lessons"></tbody>
       </table>
     </div>
-    <form id="lesson-form" class="panel">
+    <p id="edit-access" class="status" role="status">Проверяем доступ к редактированию…</p>
+    <form id="lesson-form" class="panel" hidden>
       <h2 id="lesson-title">Добавить занятие</h2>
       <div id="lesson-fields" class="fields"></div>
       <button>Сохранить занятие</button>
       <button type="button" id="cancel-lesson" hidden>Отменить редактирование</button>
       <p id="lesson-status" class="status" role="status"></p>
     </form>
-    <section class="panel">
+    <section id="directory-section" class="panel" hidden>
       <h2>Справочники</h2>
       <label class="field">Справочник <select id="directory"></select></label>
       <ul id="directory-list" class="stack"></ul>

@@ -1,4 +1,5 @@
 import { act, api, element } from "../ui.js";
+import { showAdminAccess } from "/lab11/session.js";
 
 const filterForm = document.querySelector("#filters");
 const lessonForm = document.querySelector("#lesson-form");
@@ -39,6 +40,7 @@ const buttons = form => [...form.querySelectorAll("button")];
 let data = {};
 let editingLesson;
 let editingDirectory;
+let canEdit = false;
 
 function find(type, id) {
   return data[type]?.find(item => item.id === Number(id));
@@ -165,7 +167,9 @@ async function loadSchedule() {
         return "Занятие удалено.";
       }, [remove, ...buttons(filterForm)]);
     });
-    row.insertCell().append(action("Редактировать", () => {
+    const actions = row.insertCell();
+    if (!canEdit) return row;
+    actions.append(action("Редактировать", () => {
       showLessonForm(lesson);
       lessonStatus.textContent = "";
       lessonForm.querySelector("input").focus();
@@ -228,9 +232,13 @@ document.querySelector("#cancel-directory").addEventListener("click", () => show
 
 for (const [key, [label]] of Object.entries(definitions)) directorySelect.add(new Option(label, key));
 act(scheduleStatus, async () => {
+  canEdit = await showAdminAccess(document.querySelector("#edit-access"));
   await loadDirectories();
   fields("#filter-fields", filterFields, {}, true);
-  showLessonForm();
-  directoryList();
+  if (canEdit) {
+    lessonForm.hidden = document.querySelector("#directory-section").hidden = false;
+    showLessonForm();
+    directoryList();
+  }
   await loadSchedule();
 }, [...buttons(filterForm), ...buttons(lessonForm), ...buttons(directoryForm), directorySelect]);

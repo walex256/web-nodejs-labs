@@ -1,4 +1,5 @@
 import { act, api, categories } from "../ui.js";
+import { showAdminAccess } from "/lab11/session.js";
 
 const categoryForm = document.querySelector("#category-form");
 const productForm = document.querySelector("#product-form");
@@ -35,4 +36,7 @@ productForm.addEventListener("submit", event => {
   }, [...productForm.querySelectorAll("button")]);
 });
 
-act(productForm.querySelector(".status"), updateCategories, [...productForm.querySelectorAll("button")]);
+if (await showAdminAccess(document.querySelector("#access"))) {
+  categoryForm.hidden = productForm.hidden = false;
+  act(productForm.querySelector(".status"), updateCategories, [...productForm.querySelectorAll("button")]);
+}

@@ -1,0 +1,18 @@
+BEGIN;
+SELECT pg_advisory_xact_lock(11, 1);
+CREATE SCHEMA IF NOT EXISTS lab11;
+
+CREATE TABLE IF NOT EXISTS lab11.roles (
+  id SERIAL PRIMARY KEY,
+  name TEXT UNIQUE NOT NULL
+);
+INSERT INTO lab11.roles (name) VALUES ('user'), ('admin') ON CONFLICT (name) DO NOTHING;
+
+CREATE TABLE IF NOT EXISTS lab11.users (
+  id SERIAL PRIMARY KEY,
+  login TEXT UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  role_id INTEGER NOT NULL REFERENCES lab11.roles(id),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+COMMIT;

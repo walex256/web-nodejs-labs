@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Результаты проверок ЛР №11</title><link rel="stylesheet" href="/lab7/styles.css"><link rel="stylesheet" href="/lab11/styles.css"></head>
+<body><main class="app"><nav><a href="./">К заданию 1</a></nav><h1>Проверки 1–5</h1>
+<p>Коллекция Postman выполнена через Newman на отдельной тестовой базе. Пройдено проверок ответа: 12. Значения JWT скрыты.</p>
+<p><a href="lab11.postman_collection.json" download>Скачать коллекцию Postman</a></p>
+<p>Перед проверкой 5 тестовой записи <code>lab11_demo</code> назначена роль <code>admin</code> через PostgreSQL.</p>
+<section class="panel"><h2>Проверка 1</h2><article><h3>1. Регистрация</h3><p><strong>HTTP 201</strong></p><pre>POST /api/lab11/register
+{
+  &quot;login&quot;: &quot;lab11_demo&quot;,
+  &quot;password&quot;: &quot;DemoPassword11!&quot;
+}</pre><pre>{
+  &quot;id&quot;: 1,
+  &quot;login&quot;: &quot;lab11_demo&quot;,
+  &quot;role_id&quot;: 1,
+  &quot;created_at&quot;: &quot;2026-12-08T08:59:22.668Z&quot;
+}</pre></article><figure><a href="evidence/check-1.png"><img loading="lazy" src="evidence/check-1.png" alt="Снимок отчёта Newman для проверки 1"></a></figure></section>
+<section class="panel"><h2>Проверка 2</h2><article><h3>2. Вход</h3><p><strong>HTTP 200</strong></p><pre>POST /api/lab11/login
+{
+  &quot;login&quot;: &quot;lab11_demo&quot;,
+  &quot;password&quot;: &quot;DemoPassword11!&quot;
+}</pre><pre>{
+  &quot;token&quot;: &quot;[скрыт]&quot;,
+  &quot;user&quot;: {
+    &quot;id&quot;: 1,
+    &quot;login&quot;: &quot;lab11_demo&quot;,
+    &quot;role&quot;: &quot;user&quot;
+  }
+}</pre><p>Срок JWT по полям iat и exp: 900 с.</p></article><figure><a href="evidence/check-2.png"><img loading="lazy" src="evidence/check-2.png" alt="Снимок отчёта Newman для проверки 2"></a></figure></section>
+<section class="panel"><h2>Проверка 3</h2><article><h3>3а. Профиль без токена</h3><p><strong>HTTP 401</strong></p><pre>GET /api/lab11/profile</pre><pre>{
+  &quot;error&quot;: &quot;Unauthorized&quot;
+}</pre></article><article><h3>3б. Профиль с токеном</h3><p><strong>HTTP 200</strong></p><pre>GET /api/lab11/profile
+Authorization: Bearer [первый JWT]</pre><pre>{
+  &quot;id&quot;: 1,
+  &quot;login&quot;: &quot;lab11_demo&quot;,
+  &quot;role&quot;: &quot;user&quot;
+}</pre></article><figure><a href="evidence/check-3.png"><img loading="lazy" src="evidence/check-3.png" alt="Снимок отчёта Newman для проверки 3"></a></figure></section>
+<section class="panel"><h2>Проверка 4</h2><article><h3>4. Обычный пользователь и /admin</h3><p><strong>HTTP 403</strong></p><pre>GET /api/lab11/admin
+Authorization: Bearer [первый JWT]</pre><pre>{
+  &quot;error&quot;: &quot;Forbidden: admin only&quot;
+}</pre></article><figure><a href="evidence/check-4.png"><img loading="lazy" src="evidence/check-4.png" alt="Снимок отчёта Newman для проверки 4"></a></figure></section>
+<section class="panel"><h2>Проверка 5</h2><article><h3>5а. Старый токен после назначения роли</h3><p><strong>HTTP 403</strong></p><pre>GET /api/lab11/admin
+Authorization: Bearer [первый JWT]</pre><pre>{
+  &quot;error&quot;: &quot;Forbidden: admin only&quot;
+}</pre></article><article><h3>5б. Повторный вход</h3><p><strong>HTTP 200</strong></p><pre>POST /api/lab11/login
+{
+  &quot;login&quot;: &quot;lab11_demo&quot;,
+  &quot;password&quot;: &quot;DemoPassword11!&quot;
+}</pre><pre>{
+  &quot;token&quot;: &quot;[скрыт]&quot;,
+  &quot;user&quot;: {
+    &quot;id&quot;: 1,
+    &quot;login&quot;: &quot;lab11_demo&quot;,
+    &quot;role&quot;: &quot;admin&quot;
+  }
+}</pre><p>Срок JWT по полям iat и exp: 900 с.</p></article><article><h3>5в. Админский доступ с новым токеном</h3><p><strong>HTTP 200</strong></p><pre>GET /api/lab11/admin
+Authorization: Bearer [новый JWT]</pre><pre>{
+  &quot;message&quot;: &quot;Добро пожаловать в админский раздел!&quot;,
+  &quot;user&quot;: {
+    &quot;id&quot;: 1,
+    &quot;login&quot;: &quot;lab11_demo&quot;,
+    &quot;role&quot;: &quot;admin&quot;
+  }
+}</pre></article><figure><a href="evidence/check-5.png"><img loading="lazy" src="evidence/check-5.png" alt="Снимок отчёта Newman для проверки 5"></a></figure></section>
+</main></body></html>
