@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тестер регулярных выражений · ЛР 12</title>
+  <link rel="stylesheet" href="/lab7/styles.css">
+  <link rel="stylesheet" href="/lab12/styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <nav><a href="/">Главная</a> / <a href="/lab12/">Лабораторная №12</a></nav>
+    <h1>Тестер регулярных выражений</h1>
+    <form class="panel">
+      <label class="field">Строка
+        <input name="source" placeholder="Заказы 15, 28 и 103" maxlength="4096" required>
+      </label>
+      <label class="field">Шаблон
+        <input name="pattern" placeholder="\d+" maxlength="512" required spellcheck="false">
+        <small>Введите выражение без разделителей /…/. Например, \d+ найдёт все числа. Флаг g добавляется автоматически.</small>
+      </label>
+      <button>Проверить</button>
+      <button type="button" class="secondary">Очистить результаты</button>
+    </form>
+    <p role="status"></p>
+    <section id="history" aria-label="История проверок" aria-live="polite"></section>
+  </main>
+</body>
+</html>

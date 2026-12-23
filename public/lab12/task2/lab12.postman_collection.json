@@ -1,0 +1,421 @@
+{
+  "info": {
+    "name": "ЛР 12 · Регулярные выражения",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Ручная проверка · обычный номер",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab12/manual-check",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recordBookNumber\": \"ПИ-2025-10\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ручная проверка · обычный номер\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.recordBookNumber).to.eql(\"ПИ-2025-10\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ручная проверка · нижняя граница года",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab12/manual-check",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recordBookNumber\": \"БИ-2020-1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Ручная проверка · нижняя граница года\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.recordBookNumber).to.eql(\"БИ-2020-1\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Год раньше 2020",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab12/manual-check",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recordBookNumber\": \"ПИ-2019-10\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Год раньше 2020\", () => {",
+              "  pm.response.to.have.status(400);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql(\"Некорректный формат номера зачетной книжки\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Массив вместо строки",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab12/manual-check",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recordBookNumber\": [\n    \"ИТ-2024-5\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Массив вместо строки\", () => {",
+              "  pm.response.to.have.status(400);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql(\"Некорректный формат номера зачетной книжки\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Схема · удаление лишнего поля",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab12/schema-check",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recordBookNumber\": \"ИТ-2024-5\",\n  \"admin\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Схема · удаление лишнего поля\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.student).to.eql({\"recordBookNumber\":\"ИТ-2024-5\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Схема · верхняя граница года",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab12/schema-check",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recordBookNumber\": \"ПИ-2026-99\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Схема · верхняя граница года\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.student).to.eql({\"recordBookNumber\":\"ПИ-2026-99\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Три цифры в номере",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab12/schema-check",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recordBookNumber\": \"ИТ-2024-123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Три цифры в номере\", () => {",
+              "  pm.response.to.have.status(400);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.code).to.eql(\"FST_ERR_VALIDATION\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Отсутствует обязательное поле",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab12/schema-check",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Отсутствует обязательное поле\", () => {",
+              "  pm.response.to.have.status(400);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.code).to.eql(\"FST_ERR_VALIDATION\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Обход проверки · цифры в ФИО",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab12/no-check",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Иванов Иван2\",\n  \"recordBookNumber\": \"ИТ-2024-5\",\n  \"group\": \"ИТ-2403\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Обход проверки · цифры в ФИО\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.student).to.eql({\"fullName\":\"Иванов Иван2\",\"recordBookNumber\":\"ИТ-2024-5\",\"group\":\"ИТ-2403\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Обход проверки · неверный год и группа",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab12/no-check",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Петров Пётр\",\n  \"recordBookNumber\": \"ИТ-2019-123\",\n  \"group\": \"XX-2705\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Обход проверки · неверный год и группа\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.student).to.eql({\"fullName\":\"Петров Пётр\",\"recordBookNumber\":\"ИТ-2019-123\",\"group\":\"XX-2705\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Обход проверки · пустой объект",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab12/no-check",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Обход проверки · пустой объект\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.student).to.eql({});",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

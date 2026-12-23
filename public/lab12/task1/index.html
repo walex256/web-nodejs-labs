@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка данных студента · ЛР 12</title>
+  <link rel="stylesheet" href="/lab7/styles.css">
+  <link rel="stylesheet" href="/lab12/styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <nav><a href="/">Главная</a> / <a href="/lab12/">Лабораторная №12</a></nav>
+    <h1>Проверка данных студента</h1>
+    <form class="panel" novalidate>
+      <label class="field">ФИО
+        <input name="fullName" placeholder="Дик Алексей Васильевич" required aria-describedby="nameHelp">
+        <small id="nameHelp"></small>
+      </label>
+      <label class="field">Шифр зачётной книжки
+        <input name="recordBookNumber" placeholder="ИТ-2024-5" required aria-describedby="bookHelp">
+        <small id="bookHelp"></small>
+      </label>
+      <label class="field">Группа
+        <input name="group" placeholder="ИТ-2403" required aria-describedby="groupHelp">
+        <small id="groupHelp"></small>
+      </label>
+      <label class="field">Способ проверки
+        <select name="method">
+          <option value="student/manual-check">Клиент и сервер — ручная проверка</option>
+          <option value="student/schema-check">Клиент и сервер — схема Fastify</option>
+          <option value="no-check">Только клиент — без проверки на сервере</option>
+        </select>
+      </label>
+      <button>Проверить</button>
+    </form>
+    <section role="status"><p></p><pre></pre></section>
+  </main>
+</body>
+</html>

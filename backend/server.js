@@ -10,6 +10,7 @@ import lab8Routes from "./src/routes/lab8/index.js";
 import lab9Routes from "./src/routes/lab9/index.js";
 import lab10Routes from "./src/routes/lab10/index.js";
 import lab11Routes from "./src/routes/lab11/index.js";
+import lab12Routes from "./src/routes/lab12/index.js";
 
 dotenv.config({ path: path.join(import.meta.dirname, ".env.local"), quiet: true });
 
@@ -34,5 +35,6 @@ fastify.register(lab8Routes, { prefix: "/api/lab8" });
 fastify.register(lab9Routes, { prefix: "/api/lab9" });
 fastify.register(lab10Routes, { prefix: "/api/lab10" });
 fastify.register(lab11Routes, { prefix: "/api/lab11" });
+fastify.register(lab12Routes, { prefix: "/api/lab12" });
 
 await fastify.listen({ port: 3000, host: "0.0.0.0" });

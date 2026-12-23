@@ -1,0 +1,13 @@
+li + li, .panel + .panel { margin-top: .8rem; }
+h1 { font-size: clamp(1.5rem, 5vw, 2rem); }
+small { color: #425a70; }
+.error, [aria-invalid="true"] + small { color: #ac241f; }
+.field [aria-invalid="true"] { border-color: #ac241f; }
+.success { color: #10673b; }
+pre, .panel p { white-space: pre-wrap; overflow-wrap: anywhere; }
+pre { font-size: .95rem; }
+img { display: block; width: 100%; border-radius: 6px; }
+.secondary { background: #47596b; }
+.panel :last-child { margin-bottom: 0; }
+#history p { margin: .35rem 0; }
+#history { margin-top: 1rem; }
