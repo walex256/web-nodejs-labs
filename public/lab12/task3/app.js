@@ -1,12 +1,23 @@
 import { post } from "../api.js";
+import { rules } from "../rules.mjs";
 
 const form = document.querySelector("form");
-const submit = form.querySelector("button");
+const submit = form.querySelector('[type="submit"]');
+const examples = form.querySelector("fieldset");
 const clear = form.querySelector(".secondary");
 const history = document.querySelector("#history");
 const status = document.querySelector("[role=status]");
 const key = "lab12.regex.history";
 let entries = [];
+
+for (const button of examples.querySelectorAll("[data-group]")) {
+  button.onclick = () => {
+    form.elements.source.value = button.dataset.group;
+    form.elements.pattern.value = rules.group.pattern.source;
+    status.textContent = "";
+    submit.focus();
+  };
+}
 
 function show({ time, source, pattern, matches, error, http }) {
   const card = document.createElement("article");
@@ -43,7 +54,7 @@ form.onsubmit = async event => {
   event.preventDefault();
   if (submit.disabled) return;
   const { source, pattern } = Object.fromEntries(new FormData(form));
-  submit.disabled = clear.disabled = true;
+  examples.disabled = submit.disabled = clear.disabled = true;
   status.textContent = "Поиск…";
   try {
     const { http, data } = await post("regex-check", { source, pattern });
@@ -60,7 +71,7 @@ form.onsubmit = async event => {
   } catch {
     status.textContent = "Не удалось получить ответ сервера. Повторите проверку.";
   } finally {
-    submit.disabled = clear.disabled = false;
+    examples.disabled = submit.disabled = clear.disabled = false;
   }
 };
 

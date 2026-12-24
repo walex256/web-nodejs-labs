@@ -14,6 +14,14 @@
     <h1>Тестер регулярных выражений</h1>
     <p>Строка и шаблон отправляются на сервер для проверки. История сохраняется в этом браузере.</p>
     <form class="panel" novalidate>
+      <fieldset>
+        <legend>Подставить пример номера группы</legend>
+        <div class="row">
+          <button type="button" data-group="ИТ-2403">Верный пример</button>
+          <button type="button" data-group="ИТ-2405">Неверный пример</button>
+        </div>
+        <small>Последние две цифры должны быть от 01 до 04.</small>
+      </fieldset>
       <label class="field">Строка
         <input name="source" placeholder="Заказы 15, 28 и 103" maxlength="4096" required>
       </label>
@@ -21,7 +29,7 @@
         <input name="pattern" placeholder="\d+" maxlength="512" required spellcheck="false">
         <small>Введите выражение без разделителей /…/. Например, \d+ найдёт все числа. Флаг g добавляется автоматически.</small>
       </label>
-      <button>Проверить</button>
+      <button type="submit">Проверить</button>
       <button type="button" class="secondary">Очистить результаты</button>
     </form>
     <p role="status"></p>
