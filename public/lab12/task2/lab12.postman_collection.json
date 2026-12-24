@@ -1,7 +1,8 @@
 {
   "info": {
     "name": "ЛР 12 · Регулярные выражения",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Сценарии 1–10 адаптированы из https://gitverse.ru/Umi_co/web-nodejs-labs (714bf9b). Дополнительно проверяется пустой объект."
   },
   "variable": [
     {
@@ -122,7 +123,7 @@
       ]
     },
     {
-      "name": "Массив вместо строки",
+      "name": "Неизвестный факультет",
       "request": {
         "method": "POST",
         "url": "{{baseUrl}}/api/lab12/manual-check",
@@ -134,7 +135,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"recordBookNumber\": [\n    \"ИТ-2024-5\"\n  ]\n}",
+          "raw": "{\n  \"recordBookNumber\": \"АБ-2024-2\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -148,7 +149,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Массив вместо строки\", () => {",
+              "pm.test(\"Неизвестный факультет\", () => {",
               "  pm.response.to.have.status(400);",
               "  const data = pm.response.json();",
               "  pm.expect(data.error).to.eql(\"Некорректный формат номера зачетной книжки\");",
@@ -307,7 +308,7 @@
       ]
     },
     {
-      "name": "Обход проверки · цифры в ФИО",
+      "name": "Обход проверки · цифры вместо ФИО",
       "request": {
         "method": "POST",
         "url": "{{baseUrl}}/api/lab12/no-check",
@@ -319,7 +320,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"fullName\": \"Иванов Иван2\",\n  \"recordBookNumber\": \"ИТ-2024-5\",\n  \"group\": \"ИТ-2403\"\n}",
+          "raw": "{\n  \"fullName\": \"123\",\n  \"recordBookNumber\": \"ПИ-2025-10\",\n  \"group\": \"ИТ-2403\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -333,10 +334,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Обход проверки · цифры в ФИО\", () => {",
+              "pm.test(\"Обход проверки · цифры вместо ФИО\", () => {",
               "  pm.response.to.have.status(200);",
               "  const data = pm.response.json();",
-              "  pm.expect(data.student).to.eql({\"fullName\":\"Иванов Иван2\",\"recordBookNumber\":\"ИТ-2024-5\",\"group\":\"ИТ-2403\"});",
+              "  pm.expect(data.student).to.eql({\"fullName\":\"123\",\"recordBookNumber\":\"ПИ-2025-10\",\"group\":\"ИТ-2403\"});",
               "});"
             ]
           }
@@ -356,7 +357,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"fullName\": \"Петров Пётр\",\n  \"recordBookNumber\": \"ИТ-2019-123\",\n  \"group\": \"XX-2705\"\n}",
+          "raw": "{\n  \"fullName\": \"Иван Петров\",\n  \"recordBookNumber\": \"ИТ-2019-2\",\n  \"group\": \"ИТ-2705\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -373,7 +374,7 @@
               "pm.test(\"Обход проверки · неверный год и группа\", () => {",
               "  pm.response.to.have.status(200);",
               "  const data = pm.response.json();",
-              "  pm.expect(data.student).to.eql({\"fullName\":\"Петров Пётр\",\"recordBookNumber\":\"ИТ-2019-123\",\"group\":\"XX-2705\"});",
+              "  pm.expect(data.student).to.eql({\"fullName\":\"Иван Петров\",\"recordBookNumber\":\"ИТ-2019-2\",\"group\":\"ИТ-2705\"});",
               "});"
             ]
           }

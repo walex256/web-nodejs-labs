@@ -31,13 +31,20 @@ test("ЛР 12. Проверка данных студента", async t => {
         for (const value of [...values, undefined, null, 123, {}, [valid[field]], "", "  "]) {
           const response = await post(path, { ...valid, [field]: value });
           assert.equal(response.statusCode, 400, field + " = " + JSON.stringify(value));
+          assert.ok(response.json().errors[field]);
         }
       }
       for (const body of [undefined, {}, [valid]]) {
         assert.equal((await post(path, body)).statusCode, 400);
       }
+      const empty = await post(path, { fullName: "", recordBookNumber: "", group: "" });
+      assert.equal(empty.statusCode, 400);
+      assert.deepEqual(Object.keys(empty.json().errors), Object.keys(valid));
     });
   }
+
+  const arrayInput = await post("manual-check", { recordBookNumber: [valid.recordBookNumber] });
+  assert.equal(arrayInput.statusCode, 400);
 
   const unchecked = { fullName: "123", group: "ИТ-9999" };
   assert.deepEqual((await post("no-check", unchecked)).json().student, unchecked);
