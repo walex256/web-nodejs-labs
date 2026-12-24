@@ -8,12 +8,12 @@
   <link rel="stylesheet" href="/lab12/styles.css">
 </head>
 <body>
-  <main class="app">
+  <main class="app postman-report">
     <nav><a href="/">Главная</a> / <a href="/lab12/">Лабораторная №12</a></nav>
     <h1>Тестирование API в Postman</h1>
     <section class="panel">
       <h2>11 проверок API</h2>
-      <p>Коллекция Postman выполнена через Newman. На скриншотах отчёта показаны запросы и ответы. Для неверных данных в первых двух сериях ожидается HTTP 400.</p>
+      <p>Все 11 запросов выполнены в Postman Desktop на локальном сервере. На каждом снимке видны тело запроса, HTTP-статус и ответ сервера. Нажмите на снимок, чтобы открыть его в полном размере.</p>
       <a href="lab12.postman_collection.json" download>Скачать коллекцию Postman</a>
       <p>Для повторного запуска укажите в переменной baseUrl адрес сервера без завершающего слеша.</p>
       <nav><a href="#manual">Вручную</a> · <a href="#schema">Схема Fastify</a> · <a href="#bypass">Обход проверки</a></nav>
@@ -21,51 +21,51 @@
     <h2 id="manual">Ручная проверка</h2>
     <section class="panel">
       <h2>1. Ручная проверка · обычный номер · <span class="success">HTTP 200</span></h2>
-      <a href="1.png"><img src="1.png" alt="Открыть отчёт Newman. Ручная проверка · обычный номер"></a>
+      <a href="1.jpg"><img src="1.jpg" alt="Открыть снимок Postman. Ручная проверка · обычный номер"></a>
     </section>
     <section class="panel">
       <h2>2. Ручная проверка · нижняя граница года · <span class="success">HTTP 200</span></h2>
-      <a href="2.png"><img src="2.png" alt="Открыть отчёт Newman. Ручная проверка · нижняя граница года"></a>
+      <a href="2.jpg"><img src="2.jpg" alt="Открыть снимок Postman. Ручная проверка · нижняя граница года"></a>
     </section>
     <section class="panel">
       <h2>3. Год раньше 2020 · <span class="error">HTTP 400</span></h2>
-      <a href="3.png"><img src="3.png" alt="Открыть отчёт Newman. Год раньше 2020"></a>
+      <a href="3.jpg"><img src="3.jpg" alt="Открыть снимок Postman. Год раньше 2020"></a>
     </section>
     <section class="panel">
       <h2>4. Неизвестный факультет · <span class="error">HTTP 400</span></h2>
-      <a href="4.png"><img src="4.png" alt="Открыть отчёт Newman. Неизвестный факультет"></a>
+      <a href="4.jpg"><img src="4.jpg" alt="Открыть снимок Postman. Неизвестный факультет"></a>
     </section>
     <h2 id="schema">Схема Fastify</h2>
     <p>В запросе №5 поле admin удаляется из ответа согласно схеме.</p>
     <section class="panel">
       <h2>5. Схема · удаление лишнего поля · <span class="success">HTTP 200</span></h2>
-      <a href="5.png"><img src="5.png" alt="Открыть отчёт Newman. Схема · удаление лишнего поля"></a>
+      <a href="5.jpg"><img src="5.jpg" alt="Открыть снимок Postman. Схема · удаление лишнего поля"></a>
     </section>
     <section class="panel">
       <h2>6. Схема · верхняя граница года · <span class="success">HTTP 200</span></h2>
-      <a href="6.png"><img src="6.png" alt="Открыть отчёт Newman. Схема · верхняя граница года"></a>
+      <a href="6.jpg"><img src="6.jpg" alt="Открыть снимок Postman. Схема · верхняя граница года"></a>
     </section>
     <section class="panel">
       <h2>7. Три цифры в номере · <span class="error">HTTP 400</span></h2>
-      <a href="7.png"><img src="7.png" alt="Открыть отчёт Newman. Три цифры в номере"></a>
+      <a href="7.jpg"><img src="7.jpg" alt="Открыть снимок Postman. Три цифры в номере"></a>
     </section>
     <section class="panel">
       <h2>8. Отсутствует обязательное поле · <span class="error">HTTP 400</span></h2>
-      <a href="8.png"><img src="8.png" alt="Открыть отчёт Newman. Отсутствует обязательное поле"></a>
+      <a href="8.jpg"><img src="8.jpg" alt="Открыть снимок Postman. Отсутствует обязательное поле"></a>
     </section>
     <h2 id="bypass">Обход клиентской проверки</h2>
     <p>Postman отправляет данные напрямую в /no-check. Сервер возвращает HTTP 200 даже для пустого объекта. Проверку в браузере можно обойти.</p>
     <section class="panel">
       <h2>9. Обход проверки · цифры вместо ФИО · <span class="success">HTTP 200</span></h2>
-      <a href="9.png"><img src="9.png" alt="Открыть отчёт Newman. Обход проверки · цифры вместо ФИО"></a>
+      <a href="9.jpg"><img src="9.jpg" alt="Открыть снимок Postman. Обход проверки · цифры вместо ФИО"></a>
     </section>
     <section class="panel">
       <h2>10. Обход проверки · неверный год и группа · <span class="success">HTTP 200</span></h2>
-      <a href="10.png"><img src="10.png" alt="Открыть отчёт Newman. Обход проверки · неверный год и группа"></a>
+      <a href="10.jpg"><img src="10.jpg" alt="Открыть снимок Postman. Обход проверки · неверный год и группа"></a>
     </section>
     <section class="panel">
       <h2>11. Обход проверки · пустой объект · <span class="success">HTTP 200</span></h2>
-      <a href="11.png"><img src="11.png" alt="Открыть отчёт Newman. Обход проверки · пустой объект"></a>
+      <a href="11.jpg"><img src="11.jpg" alt="Открыть снимок Postman. Обход проверки · пустой объект"></a>
     </section>
   </main>
 </body>

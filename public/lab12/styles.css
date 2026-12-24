@@ -11,3 +11,4 @@ img { display: block; width: 100%; border-radius: 6px; }
 .panel :last-child { margin-bottom: 0; }
 #history p { margin: .35rem 0; }
 #history { margin-top: 1rem; }
+.postman-report { max-width: 1240px; }
