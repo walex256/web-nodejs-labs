@@ -1,7 +1,9 @@
+import { checkRegex } from "./regex.js";
 import { rules, validate } from "../../../../public/lab12/rules.mjs";
 import { recordBookSchema, studentSchema } from "../../schemas/lab12/record-book.schema.js";
 
 export default async function lab12Routes(app) {
+  app.post("/regex-check", checkRegex);
   app.post("/manual-check", async (request, reply) => {
     const recordBookNumber = request.body?.recordBookNumber;
     if (validate("recordBookNumber", recordBookNumber)) {

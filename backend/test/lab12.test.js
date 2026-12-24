@@ -49,3 +49,19 @@ test("ЛР 12. Проверка данных студента", async t => {
   const unchecked = { fullName: "123", group: "ИТ-9999" };
   assert.deepEqual((await post("no-check", unchecked)).json().student, unchecked);
 });
+
+test("ЛР 12. Статусы тестера регулярных выражений", async t => {
+  const app = Fastify();
+  app.register(routes, { prefix: "/api/lab12" });
+  t.after(() => app.close());
+  const check = (source, pattern) => app.inject({
+    method: "POST", url: "/api/lab12/regex-check", payload: { source, pattern },
+  });
+  const result = await check("Заказы 15 и 28", "\\d+");
+  assert.equal(result.statusCode, 200, result.body);
+  assert.deepEqual(result.json().matches, ["15", "28"]);
+  for (const [source, pattern] of [["abc", "z"], ["abc", "["], ["", "."],
+    ["abc", ""], [null, "."], ["a", ["a"]], ["a", "a".repeat(513)]]) {
+    assert.equal((await check(source, pattern)).statusCode, 400);
+  }
+});

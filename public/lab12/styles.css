@@ -12,3 +12,4 @@ img { display: block; width: 100%; border-radius: 6px; }
 #history p { margin: .35rem 0; }
 #history { margin-top: 1rem; }
 .postman-report { max-width: 1240px; }
+.postman-report button { margin-top: 1rem; }

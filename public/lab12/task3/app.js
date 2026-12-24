@@ -1,3 +1,5 @@
+import { post } from "../api.js";
+
 const form = document.querySelector("form");
 const submit = form.querySelector("button");
 const clear = form.querySelector(".secondary");
@@ -6,7 +8,7 @@ const status = document.querySelector("[role=status]");
 const key = "lab12.regex.history";
 let entries = [];
 
-function show({ time, source, pattern, matches, error }) {
+function show({ time, source, pattern, matches, error, http }) {
   const card = document.createElement("article");
   card.className = "panel";
   function line(text, tag = "p") {
@@ -15,7 +17,8 @@ function show({ time, source, pattern, matches, error }) {
     card.append(element);
     return element;
   }
-  const title = line(error || (matches.length ? "Соответствует" : "Не соответствует"), "h2");
+  const message = error || (matches.length ? "Соответствует" : "Не соответствует");
+  const title = line(http ? "HTTP " + http + " · " + message : message, "h2");
   title.className = !error && matches.length ? "success" : "error";
   line(time, "small");
   line("Строка  " + source);
@@ -36,20 +39,17 @@ try {
   status.textContent = "Не удалось загрузить историю. Проверьте доступ к хранилищу браузера.";
 }
 
-form.onsubmit = event => {
+form.onsubmit = async event => {
   event.preventDefault();
   if (submit.disabled) return;
   const { source, pattern } = Object.fromEntries(new FormData(form));
   submit.disabled = clear.disabled = true;
   status.textContent = "Поиск…";
-  let worker, timer;
-
-  function finish(result) {
-    clearTimeout(timer);
-    worker?.terminate();
-    submit.disabled = clear.disabled = false;
+  try {
+    const { http, data } = await post("regex-check", { source, pattern });
+    const entry = { time: new Date().toLocaleString("ru-RU"), source, pattern, http,
+      matches: data.matches ?? [], error: data.error ?? data.message };
     status.textContent = "";
-    const entry = { time: new Date().toLocaleString("ru-RU"), source, pattern, ...result };
     show(entry);
     entries.unshift(entry);
     try {
@@ -57,16 +57,10 @@ form.onsubmit = event => {
     } catch {
       status.textContent = "История не сохранена. Проверьте доступ и свободное место в браузере.";
     }
-  }
-
-  try {
-    worker = new Worker("search.js");
-    worker.onmessage = event => finish(event.data);
-    worker.onerror = () => finish({ error: "Не удалось запустить поиск." });
-    timer = setTimeout(() => finish({ error: "Поиск занял больше 2 секунд. Упростите шаблон." }), 2000);
-    worker.postMessage({ source, pattern });
   } catch {
-    finish({ error: "Браузер не разрешил запуск поиска." });
+    status.textContent = "Не удалось получить ответ сервера. Повторите проверку.";
+  } finally {
+    submit.disabled = clear.disabled = false;
   }
 };
 
